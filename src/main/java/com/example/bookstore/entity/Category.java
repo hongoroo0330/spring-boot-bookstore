@@ -1,3 +1,7 @@
+package com.example.bookstore.entity;
+import jakarta.persistence.*;
+
+
 @Entity
 @Table(name = "categories")
 public class Category {
