@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.example.bookstore.entity.Category;
 import com.example.bookstore.repository.CategoryRepository;
 
+
 @Service
 public class CategoryService {
 	
@@ -23,4 +24,21 @@ public class CategoryService {
 	public Category findCategoryById(Long id) {
 		return categoryRepository.findById(id).orElseThrow();
 	}
+	public Category createCategory(Category category) {
+		return categoryRepository.save(category);
+	}
+	
+	public Category updateCategory(Long id, Category newCategory) {
+		Category foundCategory = categoryRepository.findById(id).orElseThrow();
+		
+		foundCategory.setName(newCategory.getName());
+		return categoryRepository.save(foundCategory);
+	}
+	public void deleteCategory(Long id) {
+		Category foundCategory = categoryRepository.findById(id).orElseThrow();
+		categoryRepository.delete(foundCategory);
+		
+	}
+	
+	
 }
